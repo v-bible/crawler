@@ -133,7 +133,11 @@ const getPdfBase = (type: PdfType) => {
       await context.close();
       await browser.close();
     }
-  }) satisfies WorkerHandlerFn<GetPageContentParams, undefined, Metadata>;
+  }) satisfies WorkerHandlerFn<
+    GetPageContentParams,
+    undefined,
+    Partial<Metadata>
+  >;
 };
 
 export { getPdfBase };
